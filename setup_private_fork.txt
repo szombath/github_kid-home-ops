@@ -1,0 +1,41 @@
+See: https://gist.github.com/devinschumacher/c0d45bc626999f19df5429c5cd549a8c
+
+# build private fork
+
+git clone https://github.com/kid/home-ops.git github_kid_home-ops
+cd github_kid_home-ops
+git checkout -b fork
+git remote rename origin upstream
+git remote add origin git@github.com:szombath/github_kid-home-ops.git
+git branch --set-upstream-to=upstream/main fork
+git remote set-url --push upstream no_push
+git remote -v
+git push -u origin main
+git push -u origin fork
+git remote show origin
+git remote show upstream
+git switch main
+
+################################################################################
+# (re-)activate private fork
+################################################################################
+
+git clone git@github.com:szombath/github_kid_home-ops.git
+
+# fix origin/ustream remotes
+$ git remote -v
+origin	git@github.com:szombath/github_kid_home-ops.git (fetch)
+origin	git@github.com:szombath/github_kid_home-ops.git (push)
+
+git remote add upstream https://github.com/kid/home-ops.git
+git fetch upstream
+git checkout -b fork origin/fork
+git branch --set-upstream-to=upstream/main fork
+git remote set-url --push upstream no_push
+
+$ git remote -v
+origin	git@github.com:szombath/github_kid_home-ops.git (fetch)
+origin	git@github.com:szombath/github_kid_home-ops.git (push)
+upstream	https://github.com/kid/home-ops.git (fetch)
+upstream	no_push (push)
+
