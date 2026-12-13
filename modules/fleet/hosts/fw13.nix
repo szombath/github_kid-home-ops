@@ -18,7 +18,7 @@ in
 
   den.hosts.x86_64-linux.fw13 = {
     system-access-groups = [ "admins" ];
-    settings.disk.btrfs = {
+    settings.system.disk.btrfs = {
       device = "/dev/disk/by-id/nvme-SHPP41-2000GM_ASD9N54741120A36G_1";
       partitionName = "nixos";
       subvolumePrefix = "/";
@@ -44,10 +44,10 @@ in
     includes = with den.aspects; [
       den.batteries.hostname
       profiles.desktop
-      disk.btrfs
-      impermanence
+      system.disk.btrfs
+      system.impermanence
       system.logs
-      shell.atuin.sync
+      home.shell.atuin.sync
     ];
 
     persist.directories = [
@@ -107,7 +107,6 @@ in
         users.privilegedGroups = [
           "networkmanager"
           "uinput"
-          "realtime"
         ];
 
         environment = {
@@ -186,29 +185,6 @@ in
           };
         };
 
-        security = {
-          pam.loginLimits = [
-            {
-              domain = "@realtime";
-              type = "-";
-              item = "rtprio";
-              value = 98;
-            }
-            {
-              domain = "@realtime";
-              type = "-";
-              item = "memlock";
-              value = "unlimited";
-            }
-            {
-              domain = "@realtime";
-              type = "-";
-              item = "nice";
-              value = -11;
-            }
-          ];
-        };
-
         services = {
           displayManager = {
             autoLogin = {
@@ -220,11 +196,6 @@ in
               settings.user.default = "kid";
             };
           };
-
-          udev.extraRules = ''
-            KERNEL=="cpu_dma_latency", GROUP="realtime"
-          '';
-
         };
 
         boot = {
